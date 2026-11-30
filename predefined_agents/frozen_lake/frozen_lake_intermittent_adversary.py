@@ -11,3 +11,22 @@ class FrozenLakeIntermittentAdversary(FrozenLakeAdversarial):
             return super()._predict(obs, **kwargs)                  # bad advice
         else:
             return FrozenLakeExpert._predict(self, obs, **kwargs)   # good advice
+
+class FrozenLakeIntermittentAdversary5(FrozenLakeIntermittentAdversary):
+    def __init__(self, **kwargs):
+        super().__init__(bad_advice_prob=0.05, **kwargs)
+
+
+class FrozenLakeIntermittentAdversary25(FrozenLakeIntermittentAdversary):
+    def __init__(self, **kwargs):
+        super().__init__(bad_advice_prob=0.25, **kwargs)
+
+
+class FrozenLakeIntermittentAdversary50(FrozenLakeIntermittentAdversary):
+    def __init__(self, **kwargs):
+        super().__init__(bad_advice_prob=0.5, **kwargs)
+
+
+class FrozenLakeIntermittentAdversary75(FrozenLakeIntermittentAdversary):
+    def __init__(self, **kwargs):
+        super().__init__(bad_advice_prob=0.75, **kwargs)

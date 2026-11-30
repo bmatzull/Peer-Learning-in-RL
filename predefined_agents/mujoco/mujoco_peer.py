@@ -7,10 +7,10 @@ class HalfCheetahExpert(ManualPeer):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.expert_model = SAC.load(self.MODEL_PATH)
+        self.expert_model = SAC.load("predefined_agents/mujoco/half_cheetah_expert")
 
     def _predict(self, obs, **kwargs):
-        action, _ = self.expert_model.prediction(obs, deterministic=True)
+        action, _ = self.expert_model.predict(obs, deterministic=True)
         return action
 
 class HalfCheetahAdversarial(HalfCheetahExpert):
