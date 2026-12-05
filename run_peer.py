@@ -162,7 +162,8 @@ if __name__ == '__main__':
                  init_trust_values=args.init_trust_values,
                  sample_from_suggestions=args.sample_from_suggestions,
                  epsilon=args.epsilon,
-                 only_follow_peers=args.only_follow_peers))
+                 only_follow_peers=args.only_follow_peers,
+                 trust_lr=args.trust_lr,))
 
     # create Peer classes
     SACPeer = make_peer_class(SAC)
@@ -215,6 +216,9 @@ if __name__ == '__main__':
                            init_agent_values=args.init_agent_values,
                            use_advantage=args.use_advantage,
                            max_peer_epochs=args.max_peer_epochs)
+
+    for idx, p in enumerate(peer_group.peers):
+        print(f"Peer {idx} ({type(p).__name__}) trust_values:", getattr(p, "trust_values", None))
 
     # create callbacks
     for i in range(args.agent_count):

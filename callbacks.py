@@ -101,21 +101,24 @@ class PeerEvalCallback(EvalCallback):
             wandb.log({'Peer{}_0/eval/trust_{}'.format(peer, j[0]): el},
                       commit=False)
 
-        if peer == len(self.peer_group) - 1:
-            snapshot = np.array([
-                self.peer_group.peers[p].trust_values.copy()
-                for p in range(len(self.peer_group))
-                if hasattr(self.peer_group.peers[p], 'trust_values')
-            ])
-            if len(snapshot) > 0:
-                self.trust_snapshots.append(snapshot)
-                self.trust_timesteps.append(self.n_calls)
-                trust_dir = os.path.dirname(self.log_path)
-                np.savez(
-                    os.path.join(trust_dir, "trust.npz"),
-                    timesteps=np.array(self.trust_timesteps),
-                    trust=np.array(self.trust_snapshots),
-                )
+        snapshot = np.array([
+            self.peer_group.peers[p].trust_values.copy()
+            for p in range(len(self.peer_group))
+            if hasattr(self.peer_group.peers[p], 'trust_values')
+        ])
+        if len(snapshot) > 0:
+            self.trust_snapshots.append(snapshot)
+            self.trust_timesteps.append(self.n_calls)
+            log_path_str = str(self.log_path)
+            trust_dir = os.path.dirname(log_path_str) if os.path.dirname(log_path_str) else log_path_str
+            os.makedirs(trust_dir, exist_ok=True)
+            out_path = os.path.join(trust_dir, "trust.npz")
+            np.savez(
+                out_path,
+                timesteps=np.array(self.trust_timesteps),
+                trust=np.array(self.trust_snapshots),
+            )
+            print("Saved trust snapshot to:", out_path, "at step", self.n_calls)
         return True
 
     def accumulate_followed_peers(self):

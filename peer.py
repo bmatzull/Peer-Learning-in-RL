@@ -130,7 +130,7 @@ def make_peer_class(cls: Type[OffPolicyAlgorithm]):
                      use_trust_buffer=True, solo_training=False,
                      peers_sample_with_noise=False,
                      sample_random_actions=False, sample_from_suggestions=True,
-                     epsilon=0.0, env_args=None, only_follow_peers=False):
+                     epsilon=0.0, env_args=None, only_follow_peers=False, trust_lr=0.001):
             if env_args is None:
                 env_args = {}
             super(Peer, self).__init__(**algo_args,
@@ -168,8 +168,8 @@ def make_peer_class(cls: Type[OffPolicyAlgorithm]):
                     self.trust_values = np.array([])
                     self.init_values["trust"] = init_trust_values
                     self.peer_value_functions["trust"] = self._update_trust
-
                     self.use_buffer_for_trust = use_trust_buffer
+                    self.trust_lr = trust_lr
 
                 # sampling parameters
                 self.temperature = temperature
@@ -319,7 +319,7 @@ def make_peer_class(cls: Type[OffPolicyAlgorithm]):
 
             targets /= counts
             # Eq. 4
-            self.trust_values += self.group.lr * (targets - self.trust_values)
+            self.trust_values += self.trust_lr * (targets - self.trust_values)
 
         def _on_step(self):
             """ Adds updates of the peer values, e.g., trust or agent
