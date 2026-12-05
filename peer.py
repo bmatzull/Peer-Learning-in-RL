@@ -200,10 +200,13 @@ def make_peer_class(cls: Type[OffPolicyAlgorithm]):
             with torch.no_grad():
                 a = torch.as_tensor(actions, device=self.device)
                 o = torch.as_tensor(observations, device=self.device)
-                if a.dim() == 1:
-                    a = a.unsqueeze(0)
                 if o.dim() == 1:
                     o = o.unsqueeze(0)
+
+                if a.dim() < 2:
+                    a = a.reshape(-1, 1)
+                else:
+                    a = a.reshape(1, -1)
 
                 # Compute the next Q values: min over all critic targets
                 q_values = torch.cat(self.critic(o, a), dim=1)  # noqa
@@ -275,7 +278,7 @@ def make_peer_class(cls: Type[OffPolicyAlgorithm]):
 
         def value(self, observations) -> np.ndarray:
             """ Calculates the value of the observations. """
-            obs = np.array(observations).squeeze()
+            obs = np.array(observations)
             actions, _ = self.policy.predict(obs, False)
             return self.critique(observations, actions)
 

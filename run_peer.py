@@ -194,7 +194,7 @@ if __name__ == '__main__':
 
         elif agent_algo in ['Adversarial', 'Expert', 'IntermittentAdversary', 'ReformedAdversary', 'CriticalStateAdversary',
                             'IntermittentAdversary5','IntermittentAdversary25', 'IntermittentAdversary50', 'IntermittentAdversary75',
-                            'FrozenLakeIntermittentAdversary5','FrozenLakeIntermittentAdversary25', 'FrozenLakeIntermittentAdversary50', 'FrozenLakeIntermittentAdversary75'
+                            'FrozenLakeIntermittentAdversary5','FrozenLakeIntermittentAdversary25', 'FrozenLakeIntermittentAdversary50', 'FrozenLakeIntermittentAdversary75',
                             'HalfCheetahIntermittentAdversary5', 'HalfCheetahIntermittentAdversary25', 'HalfCheetahIntermittentAdversary50', 'HalfCheetahIntermittentAdversary75']:
             class_str = f"predefined_agents." \
                         f"{args.env.split('-')[0]}{agent_algo}"
