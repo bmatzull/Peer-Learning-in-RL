@@ -118,7 +118,6 @@ class PeerEvalCallback(EvalCallback):
                 timesteps=np.array(self.trust_timesteps),
                 trust=np.array(self.trust_snapshots),
             )
-            print("Saved trust snapshot to:", out_path, "at step", self.n_calls)
         return True
 
     def accumulate_followed_peers(self):
