@@ -278,7 +278,7 @@ def make_peer_class(cls: Type[OffPolicyAlgorithm]):
 
         def value(self, observations) -> np.ndarray:
             """ Calculates the value of the observations. """
-            obs = np.array(observations)
+            obs = np.array(observations).squeeze()
             actions, _ = self.policy.predict(obs, False)
             return self.critique(observations, actions)
 
