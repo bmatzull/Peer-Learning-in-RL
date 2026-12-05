@@ -2,7 +2,7 @@ import numpy as np
 from predefined_agents.frozen_lake.frozen_lake_peer import FrozenLakeAdversarial, FrozenLakeExpert
 
 class FrozenLakeIntermittentAdversary(FrozenLakeAdversarial):
-    def __init__(self, bad_advice_prob=0.5, **kwargs):
+    def __init__(self, bad_advice_prob=0.15, **kwargs):
         super().__init__(**kwargs)
         self.bad_advice_prob = bad_advice_prob
 

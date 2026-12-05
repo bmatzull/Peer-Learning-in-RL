@@ -1,7 +1,7 @@
 from predefined_agents.mujoco.mujoco_peer import HalfCheetahExpert, HalfCheetahAdversarial
 
 class HalfCheetahReformedAdversary(HalfCheetahAdversarial):
-    def __init__(self, reform_steps=500000, **kwargs):
+    def __init__(self, reform_steps=1000000, **kwargs):
         super(). __init__(**kwargs)
         self.reform_steps = reform_steps
         self.step_count = 0
