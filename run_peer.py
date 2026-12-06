@@ -194,9 +194,9 @@ if __name__ == '__main__':
             peer = DQNPeer(**args_for_agent, seed=new_random_seed())
 
         elif agent_algo in ['Adversarial', 'Expert', 'IntermittentAdversary', 'ReformedAdversary', 'CriticalStateAdversary',
-                            'IntermittentAdversary5','IntermittentAdversary25', 'IntermittentAdversary50', 'IntermittentAdversary75',
-                            'FrozenLakeIntermittentAdversary5','FrozenLakeIntermittentAdversary25', 'FrozenLakeIntermittentAdversary50', 'FrozenLakeIntermittentAdversary75',
-                            'HalfCheetahIntermittentAdversary5', 'HalfCheetahIntermittentAdversary25', 'HalfCheetahIntermittentAdversary50', 'HalfCheetahIntermittentAdversary75']:
+                            'IntermittentAdversary5','IntermittentAdversary25', 'IntermittentAdversary50', 'IntermittentAdversary75', 'IntermittentAdversary100',
+                            'FrozenLakeIntermittentAdversary5','FrozenLakeIntermittentAdversary25', 'FrozenLakeIntermittentAdversary50', 'FrozenLakeIntermittentAdversary75', ' FrozenLakeIntermittentAdversary100',
+                            'HalfCheetahIntermittentAdversary5', 'HalfCheetahIntermittentAdversary25', 'HalfCheetahIntermittentAdversary50', 'HalfCheetahIntermittentAdversary75', 'HalfCheetahIntermittentAdversary100', ]:
             class_str = f"predefined_agents." \
                         f"{args.env.split('-')[0]}{agent_algo}"
             peer = eval(class_str)(**args_for_agent, total_steps=args.steps, seed=new_random_seed())

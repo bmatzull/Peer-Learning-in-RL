@@ -31,3 +31,8 @@ class RoomIntermittentAdversary50(RoomIntermittentAdversary):
 class RoomIntermittentAdversary75(RoomIntermittentAdversary):
     def __init__(self, **kwargs):
         super().__init__(attack_frequency=0.75, **kwargs)
+
+
+class RoomIntermittentAdversary100(RoomIntermittentAdversary):
+    def __init__(self, **kwargs):
+        super().__init__(attack_frequency=1, **kwargs)

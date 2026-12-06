@@ -31,3 +31,7 @@ class HalfCheetahIntermittentAdversary75(HalfCheetahIntermittentAdversary):
     def __init__(self, **kwargs):
         super().__init__(bad_advice_prob=0.75, **kwargs)
 
+
+class HalfCheetahIntermittentAdversary100(HalfCheetahIntermittentAdversary):
+    def __init__(self, **kwargs):
+        super().__init__(bad_advice_prob=1, **kwargs)
