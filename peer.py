@@ -96,6 +96,7 @@ class PeerGroup:
                 if (i % (1 + self.switch_ratio) == 1) ^ boost_single:
                     self.solo_epoch = True
                 else:
+                    self.solo_epoch = False
                     peer_epochs += 1
             else:  # budget spent
                 self.solo_epoch = True

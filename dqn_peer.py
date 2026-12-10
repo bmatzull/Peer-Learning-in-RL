@@ -9,7 +9,7 @@ class DQNPeer(make_peer_class(DQN)):
     a critic function
     """
     def critic(self, observations, actions):
-        actions = torch.atleast_1d(actions)
+        actions = torch.atleast_1d(actions).reshape(-1).long()
         q_values = self.q_net(observations).reshape(len(actions), -1, 1)
         tmp = q_values[range(len(actions)), actions, :]
         return tmp, tmp  # SAC critic outputs multiple values, so this need

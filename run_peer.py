@@ -70,7 +70,7 @@ def add_args():
                                const=True, default=True)
     peer_learning.add_argument("--sample_random_actions", type=str2bool,
                                nargs="?", const=True, default=False)
-    peer_learning.add_argument("--trust-lr", type=float, default=0.001)
+    peer_learning.add_argument("--trust-lr", type=float, default=0.1)
     peer_learning.add_argument("--T", type=float, nargs='*', default=[1])
     peer_learning.add_argument("--T-decay", type=float, nargs='*', default=[0])
     peer_learning.add_argument("--init-trust-values", type=float, default=200)
