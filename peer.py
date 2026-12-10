@@ -204,10 +204,11 @@ def make_peer_class(cls: Type[OffPolicyAlgorithm]):
                 if o.dim() == 1:
                     o = o.unsqueeze(0)
 
-                if a.dim() < 2:
-                    a = a.reshape(-1, 1)
-                else:
-                    a = a.reshape(1, -1)
+                if a.dim() == 1:
+                    if a.shape[0] == o.shape[0]:
+                        a = a.reshape(-1, 1)
+                    else:
+                        a = a.unsqueeze(0)
 
                 # Compute the next Q values: min over all critic targets
                 q_values = torch.cat(self.critic(o, a), dim=1)  # noqa
