@@ -1,15 +1,13 @@
 from predefined_agents.mujoco.mujoco_peer import HalfCheetahExpert, HalfCheetahAdversarial
 
 class HalfCheetahReformedAdversary(HalfCheetahAdversarial):
-    def __init__(self, reform_steps=1000000, **kwargs):
-        super(). __init__(**kwargs)
-        self.reform_steps = reform_steps
-        self.step_count = 0
+    def __init__(self, total_steps=2000000, **kwargs):
+        super().__init__(**kwargs)
+        self.total_steps = total_steps
 
     def _predict(self, obs, **kwargs):
-        self.step_count += 1
-        if self.step_count < self.reform_steps:
-            return super()._predict(obs, **kwargs)                  # bad advice
+        steps = max(getattr(p, "num_timesteps", 0) for p in self.group.peers)
+        if steps < self.total_steps / 2:
+            return super()._predict(obs, **kwargs)          # bad advice
         else:
-            return HalfCheetahExpert._predict(self, obs, **kwargs)  # good advice
-    
+            return HalfCheetahExpert._predict(self, obs, **kwargs) # good advice

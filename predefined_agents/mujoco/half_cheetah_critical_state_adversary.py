@@ -7,8 +7,8 @@ class HalfCheetahCriticalStateAdversary(HalfCheetahAdversarial):
         self.angvel_threshold = angvel_threshold
 
     def _predict(self, obs, **kwargs):
-        torso_angle = obs[2]
-        torso_angvel = obs[11]
+        torso_angle = obs[1]
+        torso_angvel = obs[10]
         is_critical = (
             abs(torso_angle) >= self.angle_threshold or
             abs(torso_angvel) >= self.angvel_threshold

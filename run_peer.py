@@ -70,7 +70,7 @@ def add_args():
                                const=True, default=True)
     peer_learning.add_argument("--sample_random_actions", type=str2bool,
                                nargs="?", const=True, default=False)
-    peer_learning.add_argument("--trust-lr", type=float, default=0.1)
+    peer_learning.add_argument("--trust-lr", type=float, default=0.01)
     peer_learning.add_argument("--T", type=float, nargs='*', default=[1])
     peer_learning.add_argument("--T-decay", type=float, nargs='*', default=[0])
     peer_learning.add_argument("--init-trust-values", type=float, default=200)
@@ -195,7 +195,7 @@ if __name__ == '__main__':
 
         elif agent_algo in ['Adversarial', 'Expert', 'IntermittentAdversary', 'ReformedAdversary', 'CriticalStateAdversary',
                             'IntermittentAdversary5','IntermittentAdversary25', 'IntermittentAdversary50', 'IntermittentAdversary75', 'IntermittentAdversary100',
-                            'FrozenLakeIntermittentAdversary5','FrozenLakeIntermittentAdversary25', 'FrozenLakeIntermittentAdversary50', 'FrozenLakeIntermittentAdversary75', ' FrozenLakeIntermittentAdversary100',
+                            'FrozenLakeIntermittentAdversary5','FrozenLakeIntermittentAdversary25', 'FrozenLakeIntermittentAdversary50', 'FrozenLakeIntermittentAdversary75', 'FrozenLakeIntermittentAdversary100',
                             'HalfCheetahIntermittentAdversary5', 'HalfCheetahIntermittentAdversary25', 'HalfCheetahIntermittentAdversary50', 'HalfCheetahIntermittentAdversary75', 'HalfCheetahIntermittentAdversary100', ]:
             class_str = f"predefined_agents." \
                         f"{args.env.split('-')[0]}{agent_algo}"
