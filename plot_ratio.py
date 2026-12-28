@@ -48,7 +48,7 @@ def plot_evaluations(agent_count, attack,  title):
     ax.set_title(title)
     ax.set_xlabel("Timesteps (M)")
     ax.set_ylabel("Mean Reward")
-    ax.set_xlim(0, 2)
+    ax.set_xlim(0, 1)
     ax.legend(loc="lower right")
     fig.tight_layout()
     plt.savefig(OUT_DIR / f"{title}.png", dpi=150)

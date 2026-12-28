@@ -50,7 +50,7 @@ def plot_early_advising(agent_count, title):
             ax.fill_between(timesteps / 1e6, mean - std, mean + std, alpha=0.12, color=color)
         ax.axvline(0.49, color="grey", linewidth=0.8, linestyle="--")
         ax.set_title(label)
-        ax.set_xlim(0, 1)
+        ax.set_xlim(0, 2)
         ax.set_xlabel("Timesteps (M)")
         ax.set_ylabel("Mean Reward")
         ax.tick_params(labelbottom=True, labelleft=True)
